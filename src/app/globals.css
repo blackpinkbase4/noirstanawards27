@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #120609;
+    color: #ffffff;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #120609;
+    color: #ffffff;
+  }
+
+  input,
+  select,
+  textarea {
+    background-color: #16080c !important;
+    color: #ffffff !important;
+  }
+
+  option,
+  optgroup {
+    background-color: #1d0a10;
+    color: #ffffff;
+  }
+
+  ::selection {
+    background-color: #fbbf24;
+    color: #06283d;
+  }
+}
+
+@keyframes marqueeLeft {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes floatGlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 34s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee-left {
+  animation-play-state: paused;
+}
+
+.animate-float-glow {
+  animation: floatGlow 5.5s ease-in-out infinite;
+}
+
+.chrome-text {
+  background: linear-gradient(180deg, #ffffff 0%, #e4e4e7 55%, #8a8a93 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
